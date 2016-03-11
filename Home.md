@@ -8,6 +8,7 @@ It will include the pythonic definitions of schema and project specific speciali
 
 (Versions prior to CIM2.0 are also included here, but the primary definitions were in UML, transposed to XSD, so the V1 schema are the primary *representations* used in the es-doc software stack.)
 
+Agreed versioning strategy is [[here|VersioningStrategy]].
 
 
 ## Some History ##
