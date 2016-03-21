@@ -1,8 +1,9 @@
-## Constraints ##
+# Constraints
 
 This page lists the constraints that are understood by the CIM2 schema formalism
 
-*Closed Enumerations*. By default a property which is linked to an enumeration like this 
+#### Closed Enumerations 
+By default a property which is linked to an enumeration like this 
 
     'properties':[
         ('property','enumeration','1.1','some enumerated property') 
@@ -14,7 +15,8 @@ has an open enumeration, but the schema needs a mechanism for constraining enume
         ('property','enum not extensible')
     ]
 
-*Cardinality*. A constraint can be used to override the cardinality on a property. So that something declared like this:
+#### Cardinality 
+A constraint can be used to override the cardinality on a property. So that something declared like this:
 
     'properties':[
         ('property','some_type','0.N','some interesting property') 
