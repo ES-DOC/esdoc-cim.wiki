@@ -15,7 +15,7 @@ has an open enumeration, but the schema needs a mechanism for constraining enume
         ('property',extensible=False)
     ]
 
-(NB: An alternative formalism exploiting a modification of the cardinality was discussed, it might be that version will be preferred.) 
+(NB: An alternative formalism exploiting a modification of the cardinality was discussed - see the section on cardinality on the [[Properties]] page, it might be that version will be preferred.) 
 
 #### Cardinality 
 A constraint can be used to override the cardinality on a property. So that something declared like this:
