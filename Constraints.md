@@ -33,3 +33,20 @@ or
      'constraints':[
         ('property','cardinality', '1.N')
      ]
+
+#### Value
+
+In some cases a sub-class can constrain a super-class by imposing a value on the property. This is most likely to happen in an extension vocabulary (which will generally use a different, more compact, syntax), so we don't expect to see this often (if at all) in the main schema. However, the logic needs to be supported since in principle any extension vocabulary could be written using the main schema formalism, so it is defined here.
+
+Consider a property with, for example, a name which we want to constrain in the sub-class
+
+    'properties':[
+        ('name','str','0.1','the name of something, e.g. a scientific process') 
+     ] 
+
+It could be constrained in the sub-class as follows:
+
+    'constraints':[
+        ('name','value', 'Cloud Physics')
+    ]
+
