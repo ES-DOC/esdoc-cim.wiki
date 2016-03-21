@@ -69,4 +69,4 @@ or
     'constraints':[
         ('process','value', ['cmip6.clouds','cmip6.radiation'], extensible=True)
     ]
-(NB: In this example `cmip6.clouds` and `cmip6.radiation` would have to be `cmip6` extension subclasses of `science.process`)
+(NB: In this example `cmip6.clouds` and `cmip6.radiation` would have to be `cmip6` extension subclasses of `science.process` declared and defined elsewhere.)
