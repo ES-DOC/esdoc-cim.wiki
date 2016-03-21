@@ -20,16 +20,16 @@ A constraint can be used to override the cardinality on a property. So that some
 
     'properties':[
         ('property','some_type','0.N','some interesting property') 
-    ] 
+     ] 
 
 can have the cardinality constrained to remove the property in a subclass or to require it as in the following examples:  
 
-   'constraints':[
-        ('property','cardinality', '0.0')
-   ]
+    'constraints':[
+         ('property','cardinality', '0.0')
+    ]
 
 or
 
-    'constraints':[
+     'constraints':[
         ('property','cardinality', '1.N')
-    ]
+     ]
