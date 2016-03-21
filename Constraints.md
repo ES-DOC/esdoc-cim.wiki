@@ -12,8 +12,10 @@ By default a property which is linked to an enumeration like this
 has an open enumeration, but the schema needs a mechanism for constraining enumerations to be closed.  The proposed syntax to close the enumeration on this property like this:
 
     'constraints':[
-        ('property','enum not extensible')
+        ('property',extensible=False)
     ]
+
+(NB: An alternative formalism exploiting a modification of the cardinality was discussed, it might be that version will be preferred.) 
 
 #### Cardinality 
 A constraint can be used to override the cardinality on a property. So that something declared like this:
@@ -59,12 +61,12 @@ When the parent property can have multiple values as in this case:
 the situation is more complicated, since we might either want to fix the list of possible values, or we might still want it to be extensible. These two options are supported with the following alternate constraint declarations:
 
     'constraints':[
-        ('process','value', ['clouds','radiation'], extensible=False)
+        ('process','value', ['cmip6.clouds','cmip6.radiation'], extensible=False)
     ]
 
 or 
 
     'constraints':[
-        ('process','value', ['clouds','radiation'], extensible=True)
+        ('process','value', ['cmip6.clouds','cmip6.radiation'], extensible=True)
     ]
-
+(NB: In this example `cmip6.clouds` and `cmip6.radiation` would have to be `cmip6` extension subclasses of `science.process`)
