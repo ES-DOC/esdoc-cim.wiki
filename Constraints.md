@@ -50,3 +50,21 @@ It could be constrained in the sub-class as follows:
         ('name','value', 'Cloud Physics')
     ]
 
+When the parent property can have multiple values as in this case:
+
+    'properties':[
+        ('processes','science.process','0.N','The set of simulated processes') 
+     ] 
+
+the situation is more complicated, since we might either want to fix the list of possible values, or we might still want it to be extensible. These two options are supported with the following alternate constraint declarations:
+
+    'constraints':[
+        ('process','value', ['clouds','radiation'], extensible=False)
+    ]
+
+or 
+
+    'constraints':[
+        ('process','value', ['clouds','radiation'], extensible=True)
+    ]
+
