@@ -11,3 +11,19 @@ where
   * A basic type from `str`, `datetime`, `int`, `float`, `bool`
   * A cim type of the form `package.class_name` where `package` is a defined CIM package and `class_name` is defined within it. In this case, the target `property_type` instance is *composed* into the parent class.
   * A reference to a remote resource of the form `linked_to(package.class_name)` denoting that the property_name points to a remote CIM document of type `class_name` from CIM package `package`.
+* `cardinality` is the form of `'X.Y[+|-]'` where "X" and "Y" are integers and Y >= X. Typical values are '0.1','1.1','1.N'. The numeric values "X.Y" are optionally followed by a "+" and/or '-'  ... details to follow.
+* `docstring` is a string which describes what the property attribute is for, from the point of view of the parent class.
+
+The following are examples of valid property strings:
+
+            ('category','science.model_types','1.1',
+                'Generic type for this model'),
+            ('id', 'str','0.1',
+                'Vocabulary identifier, where this model description was constructed via a controlled vocabulary'),
+            ('simulates','linked_to(science.scientific_realm)', '0.N',
+                "The scientific domains which this model simulates"),
+            ('coupled_components', 'linked_to(science.model)','0.N',
+                "Software components which are linked together using a coupler to deliver this model"),
+            ('internal_software_components', 'software.software_component','0.N',
+                'Software modules which together provide the functionality for this model'),
+            ('coupler', 'software.coupling_framework', '0.1',
