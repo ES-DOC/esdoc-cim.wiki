@@ -27,22 +27,23 @@ To constrain the the enumeration to be closed the following constraint can be de
 (NB: An alternative formalism exploiting a modification of the cardinality was discussed - see the section on cardinality on the [[Properties]] page, it might be that version will be preferred.) 
 
 #### Cardinality 
-A constraint can be used to override the cardinality on a property. So that something declared like this:
+
+The cardinality of a class property is defined as part of the property definition:
 
     'properties':[
-        ('property','some_type','0.N','some interesting property') 
+        ('property-name', 'some_type', '0.N', 'some interesting property') 
      ] 
 
-can have the cardinality constrained to remove the property in a subclass or to require it as in the following examples:  
+Sub-classes can constrain the cardinality definition in order to 'remove' the property:  
 
     'constraints':[
-         ('property','cardinality', '0.0')
+         ('property-name', 'cardinality', '0.0')
     ]
 
-or
+Sub-classes can constrain the cardinality definition in order to mark the property as required:  
 
      'constraints':[
-        ('property','cardinality', '1.N')
+         ('property-name', 'cardinality', '1.N')
      ]
 
 #### Value
