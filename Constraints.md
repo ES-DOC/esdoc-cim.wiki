@@ -12,13 +12,13 @@ A class property value can be constrained using a regular expression.  The pyesd
 
 #### Closed Enumerations 
 
-By default a class property value linked to an enumeration like this 
+By default a class property value linked to an enumeration has an open enumeration:
 
     'properties':[
         ('property-name', 'enumeration', '1.1', 'some enumerated property') 
      ] 
 
-has an open enumeration.  To constrain the the enumeration to be closed the following constraint can be defined:
+To constrain the the enumeration to be closed the following constraint can be defined:
 
     'constraints':[
         ('property-name', 'enum-extensibilty', False)
