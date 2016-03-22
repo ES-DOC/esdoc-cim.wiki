@@ -59,7 +59,7 @@ Sub-classes can constrain the cardinality definition in order to mark the proper
          ('property-name', 'cardinality', '1.N')
      ]
 
-#### Value
+#### Constant Value
 
 In some cases a sub-class can constrain a super-class by imposing a value on the property. This is most likely to happen in an extension vocabulary (which will generally use a different, more compact, syntax), so we don't expect to see this often (if at all) in the main schema. However, the logic needs to be supported since in principle any extension vocabulary could be written using the main schema formalism, so it is defined here.
 
@@ -72,7 +72,7 @@ Consider a property with, for example, a name which we want to constrain in the 
 It could be constrained in the sub-class as follows:
 
     'constraints':[
-        ('name','value', 'Cloud Physics')
+        ('name','constant', 'Cloud Physics')
     ]
 
 When the parent property can have multiple values as in this case:
@@ -84,13 +84,13 @@ When the parent property can have multiple values as in this case:
 the situation is more complicated, since we might either want to fix the list of possible values, or we might still want it to be extensible. These two options are supported with the following alternate constraint declarations:
 
     'constraints':[
-        ('process','value', ['cmip6.clouds','cmip6.radiation'], extensible=False)
+        ('process','constant', ['cmip6.clouds','cmip6.radiation'])
     ]
 
-or 
+(the default is that these are extensible), but if not 
 
     'constraints':[
-        ('process','value', ['cmip6.clouds','cmip6.radiation'], extensible=True)
+        ('process','constant', ['cmip6.clouds','cmip6.radiation'], 'extensibility', False)
     ]
 (NB: In this example `cmip6.clouds` and `cmip6.radiation` would have to be `cmip6` extension subclasses of `science.process` declared and defined elsewhere.)
 
