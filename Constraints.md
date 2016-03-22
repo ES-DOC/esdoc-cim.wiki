@@ -1,6 +1,6 @@
 # Constraints
 
-The ES-DOC meta-programming ontology schema formalism (as applied to CIM v1 & CIM v2) supports the notion of constraints.  A constraint applies to a named property with in a class definition.  Each declared constraint either mutates the class interface or instance validation.  
+The ES-DOC meta-programming ontology schema formalism (as applied to CIM v1 & CIM v2) supports the notion of constraints.  A constraint applies to a named property with in a class definition.  Each declared constraint mutates either the class interface, the instance constructor, and / or instance validation.  
 
 #### Regular Expression 
 
