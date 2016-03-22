@@ -70,3 +70,5 @@ or
         ('process','value', ['cmip6.clouds','cmip6.radiation'], extensible=True)
     ]
 (NB: In this example `cmip6.clouds` and `cmip6.radiation` would have to be `cmip6` extension subclasses of `science.process` declared and defined elsewhere.)
+
+These last two examples could be dealt with by additional constraints on cardinality, but that seems clumsy!
