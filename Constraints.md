@@ -1,6 +1,14 @@
 # Constraints
 
-This page lists the constraints that are understood by the CIM2 schema formalism
+The ES-DOC meta-programming ontology schema formalism (as applied to CIM v1 & CIM v2) supports the notion of constraints.  A constraint applies to a named property with in a class definition.  Each declared constraint either mutates the class interface or instance validation.  
+
+#### Regular Expression 
+
+A class property value can be constrained using a regular expression.  The pyesdoc library subsequently enforces the reg-ex during validation:
+
+    'properties':[
+        ('property-name', 'regex', 'a-regular-expression') 
+     ] 
 
 #### Closed Enumerations 
 By default a property which is linked to an enumeration like this 
