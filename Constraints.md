@@ -4,11 +4,24 @@ The ES-DOC meta-programming ontology schema formalism (as applied to CIM v1 & CI
 
 #### Regular Expression 
 
-A class property value can be constrained using a regular expression.  The pyesdoc library subsequently enforces the reg-ex during validation:
+A class property value can be constrained using a regular expression.  Downstream applications should enforce the constraint on instances.
 
-    'properties':[
+    'constraint':[
         ('property-name', 'regex', 'a-regular-expression') 
      ] 
+
+For example 
+   
+    'property': [
+         ('latitude', 'int', '1.1', "Integer latitude")     
+    ]
+
+could be constrained like this:
+
+    'constraint' : [
+         ('latitude','regex','[0-8]?[0-9]')
+    ]
+
 
 #### Closed Enumerations 
 
