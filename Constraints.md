@@ -7,7 +7,7 @@ The ES-DOC meta-programming ontology schema formalism (as applied to CIM v1 & CI
 A class property value can be constrained using a regular expression.  Downstream applications should enforce the constraint on instances.
 
     'constraint':[
-        ('property-name', 'regex', 'a-regular-expression') 
+        ('regex', 'property-name', 'a-regular-expression') 
      ] 
 
 For example 
@@ -19,7 +19,7 @@ For example
 could be constrained like this:
 
     'constraint' : [
-         ('latitude','regex','[0-8]?[0-9]')
+         ('regex','latitude','[0-8]?[0-9]')
     ]
 
 
@@ -34,7 +34,7 @@ By default a class property value linked to an enumeration has an open enumerati
 To constrain the the enumeration to be closed the following constraint can be defined:
 
     'constraints':[
-        ('property-name', 'enum-extensibilty', False)
+        ('enum-extensibilty', 'property-name', False)
     ]
 
 (NB: An alternative formalism exploiting a modification of the cardinality was discussed - see the section on cardinality on the [[Properties]] page, it might be that version will be preferred.) 
@@ -50,13 +50,13 @@ The cardinality of a class property is defined as part of the property definitio
 Sub-classes can constrain the cardinality definition in order to 'remove' the property:  
 
     'constraints':[
-         ('property-name', 'cardinality', '0.0')
+         ('cardinality','property-name', '0.0')
     ]
 
 Sub-classes can constrain the cardinality definition in order to mark the property as required:  
 
      'constraints':[
-         ('property-name', 'cardinality', '1.N')
+         ('cardinality', 'property-name', '1.N')
      ]
 
 #### Constant Value
@@ -72,7 +72,7 @@ Consider a property with, for example, a name which we want to constrain in the 
 It could be constrained in the sub-class as follows:
 
     'constraints':[
-        ('name','constant', 'Cloud Physics')
+        ('constant', 'name', 'Cloud Physics')
     ]
 
 When the parent property can have multiple values as in this case:
@@ -84,13 +84,13 @@ When the parent property can have multiple values as in this case:
 the situation is more complicated, since we might either want to fix the list of possible values, or we might still want it to be extensible. These two options are supported with the following alternate constraint declarations:
 
     'constraints':[
-        ('process','constant', ['cmip6.clouds','cmip6.radiation'])
+        ('constant', 'process', ['cmip6.clouds','cmip6.radiation'])
     ]
 
 (the default is that these are extensible), but if not 
 
     'constraints':[
-        ('process','constant', ['cmip6.clouds','cmip6.radiation'], 'extensibility', False)
+        ('constant', 'process', ['cmip6.clouds','cmip6.radiation'], 'extensibility', False)
     ]
 (NB: In this example `cmip6.clouds` and `cmip6.radiation` would have to be `cmip6` extension subclasses of `science.process` declared and defined elsewhere.)
 
