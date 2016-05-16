@@ -95,3 +95,32 @@ the situation is more complicated, since we might either want to fix the list of
 (NB: In this example `cmip6.clouds` and `cmip6.radiation` would have to be `cmip6` extension subclasses of `science.process` declared and defined elsewhere.)
 
 These last two examples could be dealt with by additional constraints on cardinality, but that seems clumsy!
+
+### Mutually Exclusive
+
+Where there are multiple properties defined, but only one should be selected, then we use the `mutually-exclusive`
+syntax, which is best shown with an example:
+
+     def initialisation_requirement():
+        """ A requirement on how a particular simulation should be initialised """
+        return {
+           'type': 'class',
+           'base': 'designing.numerical_requirement',
+           'is_abstract': False,
+           'properties': [
+               ('initialise_from_experiment', 'designing.numerical_experiment', '0.1',
+                   'This experiment should be initialised from the output of this experiment'),
+               ('initialise_from_data', 'data.dataset','0.1',
+                   'Initialisation should use this primary dataset'),
+               ('branch_time_in_initialisation_source', 'time.datetime', '0.1',
+                   'If appropriate,  the time in the initialisation_source (whether observed or simulated)')
+           ],
+           'constraints': [
+               ('mutually_exclusive', ('initialise_from_experiment', 'initialise_from_data'), '1.1')
+           ]
+       }
+
+This indicates that only one of  the two properties `initialise_from_experiment` or `initialise_from_data` can
+be selected, but one *must* be selected. If the `1.1` in the constraint tuple had been a `0.1` we would have
+been indicating that only one of them can be selected, but none could be selected. Any valid cardinality
+can appear in this situation. 
