@@ -116,7 +116,7 @@ syntax, which is best shown with an example:
                    'If appropriate,  the time in the initialisation_source (whether observed or simulated)')
            ],
            'constraints': [
-               ('mutually_exclusive', ('initialise_from_experiment', 'initialise_from_data'), '1.1')
+               ('mutually-exclusive', ('initialise_from_experiment', 'initialise_from_data'), '1.1')
            ]
        }
 
