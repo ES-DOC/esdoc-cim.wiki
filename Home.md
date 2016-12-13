@@ -10,6 +10,7 @@ It will include the pythonic definitions of schema and project specific speciali
 
 Agreed versioning strategy is [[here|VersioningStrategy]].
 
+CIM governance proposal [PI telco Dec 2016] is [[here|CIMGovernance]]
 
 ## Some History ##
 
